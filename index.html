@@ -1,0 +1,484 @@
+import React, { useState } from 'react';
+import { 
+  BookOpen, 
+  CheckCircle, 
+  Award, 
+  Activity, 
+  Clock, 
+  Shield, 
+  ChevronRight, 
+  ArrowLeft,
+  Trophy
+} from 'lucide-react';
+
+// --- DATA MATERI (MICROLEARNING) ---
+const modulesData = [
+  {
+    id: 1,
+    title: "Konsep Healthy Aging",
+    icon: <Activity className="w-6 h-6 text-blue-600" />,
+    image: "https://images.unsplash.com/photo-1505330622279-bf7d7fc918f4?auto=format&fit=crop&w=800&q=80",
+    time: "3 Menit",
+    content: (
+      <div className="space-y-4 text-slate-700 leading-relaxed">
+        <p><strong>Penuaan adalah proses alami yang pasti terjadi, namun bagaimana cara kita menua adalah sebuah pilihan.</strong></p>
+        <p>Seiring bertambahnya usia, tubuh manusia secara alami mengalami penurunan massa otot (<em>sarcopenia</em>), penurunan kepadatan tulang, dan persendian yang mulai kaku.</p>
+        <div className="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-600 my-4">
+          <p className="font-semibold text-blue-900">Tujuan Utama:</p>
+          <p>Tujuan utama kebugaran untuk orang dewasa <strong>bukanlah</strong> untuk memiliki perut <em>six-pack</em> seperti binaragawan, melainkan untuk <strong>mempertahankan kemandirian</strong>.</p>
+        </div>
+        <p>Artinya, Anda tetap bisa mengangkat galon, bermain dengan anak atau cucu, naik-turun tangga tanpa ngos-ngosan, dan yang paling penting: mencegah risiko jatuh.</p>
+      </div>
+    )
+  },
+  {
+    id: 2,
+    title: "Latihan Kekuatan & Keseimbangan",
+    icon: <Shield className="w-6 h-6 text-blue-600" />,
+    image: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=800&q=80",
+    time: "5 Menit",
+    content: (
+      <div className="space-y-6 text-slate-700 leading-relaxed">
+        <p>Massa otot yang baik bertindak sebagai "baju zirah" yang melindungi sendi dan tulang Anda. Anda tidak butuh alat gym, cukup gunakan perabotan rumah.</p>
+        
+        <div className="space-y-4">
+          <div className="bg-white p-4 rounded border border-slate-200 shadow-sm">
+            <h4 className="font-bold text-slate-900 flex items-center gap-2">
+              <span className="bg-blue-100 text-blue-700 w-6 h-6 rounded-full flex items-center justify-center text-sm">1</span> 
+              Bangkit dari Kursi (Chair Squats)
+            </h4>
+            <p className="mt-2 text-sm"><strong>Cara:</strong> Duduklah di kursi yang kokoh. Silangkan tangan di dada. Berdirilah dengan tumpuan pada tumit, lalu duduk kembali secara perlahan. (Target: 10-15 kali)</p>
+            <p className="text-sm text-slate-500 mt-1"><em>Manfaat: Kuat menopang tubuh saat berjalan/naik tangga.</em></p>
+          </div>
+
+          <div className="bg-white p-4 rounded border border-slate-200 shadow-sm">
+            <h4 className="font-bold text-slate-900 flex items-center gap-2">
+              <span className="bg-blue-100 text-blue-700 w-6 h-6 rounded-full flex items-center justify-center text-sm">2</span> 
+              Push-up Dinding (Wall Push-ups)
+            </h4>
+            <p className="mt-2 text-sm"><strong>Cara:</strong> Berdiri menghadap dinding, rentangkan lengan selebar bahu dan tempelkan telapak tangan ke dinding. Mundurkan kaki selangkah. Tekuk siku hingga wajah mendekati dinding, lalu dorong kembali. (Target: 10-15 kali)</p>
+            <p className="text-sm text-slate-500 mt-1"><em>Manfaat: Menguatkan otot dada dan bahu tanpa membebani pergelangan tangan.</em></p>
+          </div>
+
+          <div className="bg-white p-4 rounded border border-slate-200 shadow-sm">
+            <h4 className="font-bold text-slate-900 flex items-center gap-2">
+              <span className="bg-blue-100 text-blue-700 w-6 h-6 rounded-full flex items-center justify-center text-sm">3</span> 
+              Berdiri Satu Kaki (Flamingo Stand)
+            </h4>
+            <p className="mt-2 text-sm"><strong>Cara:</strong> Berdirilah dengan satu kaki. Pegang sandaran kursi jika belum terbiasa. Tahan 10-30 detik bergantian.</p>
+            <p className="text-sm text-slate-500 mt-1"><em>Manfaat: Mencegah risiko jatuh. Bisa dilakukan sambil menggosok gigi!</em></p>
+          </div>
+        </div>
+      </div>
+    )
+  },
+  {
+    id: 3,
+    title: "Fleksibilitas & Kardio Ringan",
+    icon: <Activity className="w-6 h-6 text-blue-600" />,
+    image: "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=800&q=80",
+    time: "4 Menit",
+    content: (
+      <div className="space-y-4 text-slate-700 leading-relaxed">
+        <p>Menjaga rentang gerak agar tubuh tidak terasa "terkunci" saat bangun tidur atau setelah duduk lama.</p>
+        
+        <h3 className="font-bold text-lg text-slate-900 mt-4 border-b pb-2">Fleksibilitas</h3>
+        <ul className="list-disc pl-5 space-y-2">
+          <li><strong>Peregangan Handuk (Towel Stretch):</strong> Pegang kedua ujung handuk mandi. Rentangkan lurus ke depan, perlahan angkat ke atas kepala dan tahan. <em>Manfaat: Membuka postur dada yang bungkuk akibat sering melihat HP.</em></li>
+          <li><strong>Putaran Leher & Bahu:</strong> Putar bahu ke belakang 10x, ke depan 10x. Tengok kanan kiri perlahan untuk melemaskan leher tegang.</li>
+        </ul>
+
+        <h3 className="font-bold text-lg text-slate-900 mt-6 border-b pb-2">Kardio Ringan</h3>
+        <p>Melatih paru-paru dan sirkulasi darah tanpa harus lari maraton:</p>
+        <ul className="list-disc pl-5 space-y-2">
+          <li><strong>Jalan Cepat di Tempat:</strong> Angkat lutut setinggi mungkin sambil mengayun tangan. Lakukan 3-5 menit sambil menonton TV.</li>
+          <li><strong>Naik Turun 1 Anak Tangga:</strong> Naik dan turun pada <em>satu</em> anak tangga pertama saja berulang-ulang.</li>
+        </ul>
+      </div>
+    )
+  },
+  {
+    id: 4,
+    title: "Konsep Exercise Snacking",
+    icon: <Clock className="w-6 h-6 text-blue-600" />,
+    image: "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?auto=format&fit=crop&w=800&q=80",
+    time: "3 Menit",
+    content: (
+      <div className="space-y-4 text-slate-700 leading-relaxed">
+        <p>Alasan utama orang dewasa tidak berolahraga adalah <strong>tidak ada waktu</strong>.</p>
+        
+        <div className="bg-emerald-50 p-5 rounded-lg border border-emerald-200 my-4">
+          <h3 className="font-bold text-emerald-900 text-lg mb-2">Solusinya: "Ngemil Olahraga"</h3>
+          <p className="text-emerald-800">Anda tidak perlu menyiapkan waktu 1 jam khusus. Pecah aktivitas Anda menjadi porsi kecil (Total 15 Menit/Hari):</p>
+          
+          <ul className="mt-4 space-y-3">
+            <li className="flex gap-3 items-start">
+              <span className="bg-emerald-200 text-emerald-800 px-2 py-1 rounded text-xs font-bold mt-0.5">PAGI</span>
+              <span><strong>(5 Menit):</strong> Lakukan peregangan leher, bahu, dan Towel Stretch setelah bangun tidur.</span>
+            </li>
+            <li className="flex gap-3 items-start">
+              <span className="bg-emerald-200 text-emerald-800 px-2 py-1 rounded text-xs font-bold mt-0.5">SIANG</span>
+              <span><strong>(5 Menit):</strong> Di sela kerja/aktivitas, lakukan Wall Push-up 10x dan Chair Squats 10x.</span>
+            </li>
+            <li className="flex gap-3 items-start">
+              <span className="bg-emerald-200 text-emerald-800 px-2 py-1 rounded text-xs font-bold mt-0.5">MALAM</span>
+              <span><strong>(5 Menit):</strong> Latih keseimbangan berdiri satu kaki (Flamingo stand) saat menggosok gigi sebelum tidur.</span>
+            </li>
+          </ul>
+        </div>
+        
+        <p className="font-medium text-slate-900 italic">"Konsistensi kecil setiap hari jauh lebih baik dan lebih aman bagi orang dewasa daripada olahraga berat yang hanya dilakukan sebulan sekali."</p>
+      </div>
+    )
+  }
+];
+
+// --- KUIS DATA ---
+const quizData = [
+  {
+    question: "Apa tujuan utama kebugaran bagi orang dewasa menurut materi ini?",
+    options: [
+      "Membentuk otot six-pack seperti binaragawan.",
+      "Mempertahankan kemandirian dan mencegah risiko jatuh.",
+      "Bisa mengikuti lari maraton setiap bulan."
+    ],
+    answerIndex: 1,
+    explanation: "Benar! Tujuan utama bukan estetika, melainkan agar tetap bisa mandiri melakukan aktivitas sehari-hari tanpa ngos-ngosan dan aman dari risiko jatuh."
+  },
+  {
+    question: "Latihan apa yang direkomendasikan untuk mencegah risiko jatuh dan bisa dilakukan sambil menggosok gigi?",
+    options: [
+      "Push-up di lantai",
+      "Peregangan Handuk (Towel Stretch)",
+      "Berdiri Satu Kaki (Flamingo Stand)"
+    ],
+    answerIndex: 2,
+    explanation: "Tepat sekali. Melatih keseimbangan dengan berdiri satu kaki (Flamingo stand) sangat penting untuk mencegah jatuh dan bisa diselipkan saat aktivitas rutin."
+  },
+  {
+    question: "Apa yang dimaksud dengan konsep 'Exercise Snacking'?",
+    options: [
+      "Makan camilan sehat sebelum berolahraga selama 1 jam.",
+      "Memecah waktu olahraga menjadi porsi-porsi kecil (misal 5 menit) di sela aktivitas harian.",
+      "Olahraga sambil makan makanan ringan."
+    ],
+    answerIndex: 1,
+    explanation: "Benar! Exercise Snacking adalah solusi bagi yang sibuk, yaitu 'ngemil olahraga' dengan memecah durasi menjadi porsi kecil seperti 5 menit pagi, siang, dan malam."
+  }
+];
+
+// --- KOMPONEN UTAMA ---
+export default function App() {
+  const [currentView, setCurrentView] = useState('dashboard'); // dashboard, module, quiz, certificate
+  const [activeModuleId, setActiveModuleId] = useState(null);
+  const [completedModules, setCompletedModules] = useState([]);
+  
+  // Quiz State
+  const [currentQuizQuestion, setCurrentQuizQuestion] = useState(0);
+  const [quizScore, setQuizScore] = useState(0);
+  const [showExplanation, setShowExplanation] = useState(false);
+  const [selectedAnswer, setSelectedAnswer] = useState(null);
+
+  const progressPercentage = Math.round((completedModules.length / modulesData.length) * 100);
+  const isAllModulesCompleted = completedModules.length === modulesData.length;
+
+  const handleMarkComplete = (id) => {
+    if (!completedModules.includes(id)) {
+      setCompletedModules([...completedModules, id]);
+    }
+    setCurrentView('dashboard');
+    window.scrollTo(0, 0);
+  };
+
+  const handleAnswerQuiz = (index) => {
+    if (showExplanation) return; // Prevent clicking again
+    setSelectedAnswer(index);
+    setShowExplanation(true);
+    
+    if (index === quizData[currentQuizQuestion].answerIndex) {
+      setQuizScore(prev => prev + 1);
+    }
+  };
+
+  const nextQuizQuestion = () => {
+    if (currentQuizQuestion < quizData.length - 1) {
+      setCurrentQuizQuestion(prev => prev + 1);
+      setShowExplanation(false);
+      setSelectedAnswer(null);
+    } else {
+      setCurrentView('certificate');
+    }
+  };
+
+  const resetApp = () => {
+    setCurrentView('dashboard');
+    setCompletedModules([]);
+    setActiveModuleId(null);
+    setCurrentQuizQuestion(0);
+    setQuizScore(0);
+    setShowExplanation(false);
+    setSelectedAnswer(null);
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 font-sans pb-12">
+      {/* Header/Navbar */}
+      <header className="bg-white border-b border-slate-200 sticky top-0 z-10">
+        <div className="max-w-3xl mx-auto px-4 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <Activity className="text-blue-600 w-6 h-6" />
+            <h1 className="text-lg font-bold text-slate-800">Healthy Aging Edu</h1>
+          </div>
+          {currentView !== 'dashboard' && (
+            <button 
+              onClick={() => setCurrentView('dashboard')}
+              className="text-sm font-medium text-slate-500 hover:text-blue-600 flex items-center gap-1 transition-colors"
+            >
+              <BookOpen className="w-4 h-4" /> Menu Utama
+            </button>
+          )}
+        </div>
+      </header>
+
+      <main className="max-w-3xl mx-auto px-4 mt-8">
+        
+        {/* --- VIEW: DASHBOARD --- */}
+        {currentView === 'dashboard' && (
+          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+            {/* Welcome Section */}
+            <div className="bg-blue-600 rounded-2xl p-6 md:p-8 text-white shadow-md mb-8">
+              <h2 className="text-2xl md:text-3xl font-bold mb-2">Selamat Datang!</h2>
+              <p className="text-blue-100 text-lg mb-6 max-w-xl">
+                Mari pelajari cara mempertahankan kemandirian tubuh di usia dewasa dengan rutinitas sederhana di rumah.
+              </p>
+              
+              {/* Progress Bar */}
+              <div className="bg-blue-800/40 p-4 rounded-xl">
+                <div className="flex justify-between items-center mb-2">
+                  <span className="text-sm font-medium text-blue-100">Progres Belajar Anda</span>
+                  <span className="text-sm font-bold">{progressPercentage}%</span>
+                </div>
+                <div className="w-full bg-blue-900/50 rounded-full h-2.5">
+                  <div 
+                    className="bg-green-400 h-2.5 rounded-full transition-all duration-1000 ease-out" 
+                    style={{ width: `${progressPercentage}%` }}
+                  ></div>
+                </div>
+              </div>
+            </div>
+
+            <h3 className="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+              <BookOpen className="w-5 h-5 text-blue-600" /> Modul Pembelajaran
+            </h3>
+
+            {/* Modules List */}
+            <div className="space-y-4">
+              {modulesData.map((mod) => {
+                const isCompleted = completedModules.includes(mod.id);
+                return (
+                  <button
+                    key={mod.id}
+                    onClick={() => {
+                      setActiveModuleId(mod.id);
+                      setCurrentView('module');
+                      window.scrollTo(0, 0);
+                    }}
+                    className={`w-full flex items-center justify-between p-5 rounded-xl border transition-all text-left group
+                      ${isCompleted 
+                        ? 'bg-white border-green-200 hover:border-green-300' 
+                        : 'bg-white border-slate-200 hover:border-blue-300 hover:shadow-md'}`}
+                  >
+                    <div className="flex items-center gap-4">
+                      <div className={`p-3 rounded-lg ${isCompleted ? 'bg-green-100 text-green-600' : 'bg-blue-50 text-blue-600'}`}>
+                        {isCompleted ? <CheckCircle className="w-6 h-6" /> : mod.icon}
+                      </div>
+                      <div>
+                        <h4 className={`font-bold text-lg ${isCompleted ? 'text-slate-600' : 'text-slate-800'}`}>
+                          {mod.title}
+                        </h4>
+                        <p className="text-sm text-slate-500 flex items-center gap-1 mt-1">
+                          <Clock className="w-3 h-3" /> {mod.time}
+                        </p>
+                      </div>
+                    </div>
+                    <ChevronRight className={`w-5 h-5 ${isCompleted ? 'text-green-400' : 'text-slate-400 group-hover:text-blue-500'}`} />
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Quiz Action (Locked until modules are complete) */}
+            <div className="mt-8 pt-8 border-t border-slate-200">
+              <div className={`p-6 rounded-2xl border-2 text-center ${isAllModulesCompleted ? 'border-blue-400 bg-blue-50' : 'border-slate-200 bg-slate-100'}`}>
+                <Award className={`w-12 h-12 mx-auto mb-3 ${isAllModulesCompleted ? 'text-blue-600' : 'text-slate-400'}`} />
+                <h3 className="text-lg font-bold text-slate-800 mb-2">Evaluasi Pemahaman</h3>
+                <p className="text-slate-600 text-sm mb-4">
+                  {isAllModulesCompleted 
+                    ? "Anda telah menyelesaikan semua materi. Uji pengetahuan Anda sekarang!" 
+                    : "Selesaikan semua modul di atas untuk membuka kuis ini."}
+                </p>
+                <button
+                  disabled={!isAllModulesCompleted}
+                  onClick={() => {
+                    setCurrentQuizQuestion(0);
+                    setQuizScore(0);
+                    setCurrentView('quiz');
+                    window.scrollTo(0, 0);
+                  }}
+                  className={`px-6 py-3 rounded-lg font-bold transition-all
+                    ${isAllModulesCompleted 
+                      ? 'bg-blue-600 text-white hover:bg-blue-700 shadow-md hover:shadow-lg' 
+                      : 'bg-slate-300 text-slate-500 cursor-not-allowed'}`}
+                >
+                  Mulai Studi Kasus
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* --- VIEW: MODULE DETAIL --- */}
+        {currentView === 'module' && activeModuleId && (() => {
+          const mod = modulesData.find(m => m.id === activeModuleId);
+          return (
+            <div className="animate-in fade-in slide-in-from-right-8 duration-300">
+              <button 
+                onClick={() => setCurrentView('dashboard')}
+                className="flex items-center gap-2 text-slate-500 hover:text-slate-800 mb-6 font-medium transition-colors"
+              >
+                <ArrowLeft className="w-4 h-4" /> Kembali
+              </button>
+              
+              <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                {/* Hero Image */}
+                <div className="w-full h-48 md:h-64 overflow-hidden relative bg-slate-100">
+                  <img src={mod.image} alt={mod.title} className="w-full h-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent"></div>
+                  <h2 className="absolute bottom-4 left-6 right-6 text-2xl md:text-3xl font-bold text-white">
+                    {mod.title}
+                  </h2>
+                </div>
+                
+                {/* Content Body */}
+                <div className="p-6 md:p-8 text-lg">
+                  {mod.content}
+                </div>
+                
+                {/* Action Footer */}
+                <div className="bg-slate-50 p-6 md:p-8 border-t border-slate-100 flex justify-end">
+                  <button
+                    onClick={() => handleMarkComplete(mod.id)}
+                    className="flex items-center gap-2 bg-blue-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-blue-700 transition-colors shadow-sm hover:shadow-md w-full md:w-auto justify-center"
+                  >
+                    <CheckCircle className="w-5 h-5" />
+                    Tandai Selesai & Kembali
+                  </button>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
+
+        {/* --- VIEW: QUIZ --- */}
+        {currentView === 'quiz' && (
+          <div className="animate-in fade-in zoom-in-95 duration-300 max-w-2xl mx-auto">
+            <div className="mb-6 flex items-center justify-between text-sm font-medium text-slate-500">
+              <span>Pertanyaan {currentQuizQuestion + 1} dari {quizData.length}</span>
+              <span className="bg-blue-100 text-blue-700 px-3 py-1 rounded-full">Studi Kasus Praktikal</span>
+            </div>
+            
+            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8">
+              <h3 className="text-xl md:text-2xl font-bold text-slate-800 mb-6 leading-snug">
+                {quizData[currentQuizQuestion].question}
+              </h3>
+              
+              <div className="space-y-3">
+                {quizData[currentQuizQuestion].options.map((opt, idx) => {
+                  const isSelected = selectedAnswer === idx;
+                  const isCorrectAnswer = idx === quizData[currentQuizQuestion].answerIndex;
+                  
+                  let buttonClass = "w-full text-left p-4 rounded-xl border-2 transition-all text-lg ";
+                  
+                  if (!showExplanation) {
+                    buttonClass += "border-slate-200 hover:border-blue-400 hover:bg-blue-50 text-slate-700";
+                  } else {
+                    if (isCorrectAnswer) {
+                      buttonClass += "border-green-500 bg-green-50 text-green-900 font-medium";
+                    } else if (isSelected && !isCorrectAnswer) {
+                      buttonClass += "border-red-300 bg-red-50 text-red-900";
+                    } else {
+                      buttonClass += "border-slate-100 bg-slate-50 text-slate-400 opacity-60";
+                    }
+                  }
+
+                  return (
+                    <button
+                      key={idx}
+                      disabled={showExplanation}
+                      onClick={() => handleAnswerQuiz(idx)}
+                      className={buttonClass}
+                    >
+                      {opt}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Feedback Section */}
+              {showExplanation && (
+                <div className="mt-6 animate-in slide-in-from-bottom-2 duration-300">
+                  <div className={`p-5 rounded-xl border ${selectedAnswer === quizData[currentQuizQuestion].answerIndex ? 'bg-green-50 border-green-200' : 'bg-orange-50 border-orange-200'}`}>
+                    <p className="font-bold mb-1">
+                      {selectedAnswer === quizData[currentQuizQuestion].answerIndex ? '🎉 Tepat Sekali!' : '💡 Mari Kita Perbaiki'}
+                    </p>
+                    <p className="text-slate-700">{quizData[currentQuizQuestion].explanation}</p>
+                  </div>
+                  
+                  <button
+                    onClick={nextQuizQuestion}
+                    className="mt-6 w-full bg-blue-600 text-white font-bold py-3 rounded-xl hover:bg-blue-700 transition-colors shadow-md"
+                  >
+                    {currentQuizQuestion < quizData.length - 1 ? 'Pertanyaan Selanjutnya' : 'Lihat Hasil Akhir'}
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* --- VIEW: CERTIFICATE / RESULTS --- */}
+        {currentView === 'certificate' && (
+          <div className="animate-in fade-in zoom-in-95 duration-500 text-center max-w-xl mx-auto mt-12">
+            <div className="bg-white p-8 md:p-12 rounded-3xl shadow-lg border border-slate-100">
+              <div className="w-24 h-24 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center mx-auto mb-6 shadow-inner">
+                <Trophy className="w-12 h-12" />
+              </div>
+              
+              <h2 className="text-3xl font-bold text-slate-800 mb-2">Selamat!</h2>
+              <p className="text-lg text-slate-600 mb-6">Anda telah menyelesaikan panduan <strong>Healthy Aging</strong>.</p>
+              
+              <div className="bg-blue-50 p-6 rounded-2xl mb-8 border border-blue-100">
+                <p className="text-sm text-blue-800 font-medium uppercase tracking-wider mb-1">Skor Kuis Anda</p>
+                <p className="text-4xl font-black text-blue-600">
+                  {quizScore} <span className="text-xl text-blue-400">/ {quizData.length}</span>
+                </p>
+              </div>
+              
+              <p className="text-slate-700 italic mb-8">
+                "Kesehatan di usia dewasa bukan tentang seberapa kuat Anda mengangkat beban, melainkan seberapa konsisten Anda bergerak setiap hari. Mulailah 'ngemil olahraga' dari sekarang!"
+              </p>
+              
+              <button
+                onClick={resetApp}
+                className="bg-slate-800 text-white px-8 py-3 rounded-xl font-bold hover:bg-slate-900 transition-colors shadow-md w-full"
+              >
+                Kembali ke Beranda
+              </button>
+            </div>
+          </div>
+        )}
+
+      </main>
+    </div>
+  );
+}
